@@ -1,0 +1,2359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KUKU Park Café — Уютное кафе в парке, Адыгейск</title>
+  <meta name="description" content="KUKU Park Café — семейное кафе в сердце парка. Домашняя кухня, детские праздники, уютная атмосфера. Бронирование столиков онлайн." />
+  <meta property="og:title" content="KUKU Park Café" />
+  <meta property="og:description" content="Уютное семейное кафе в сердце парка. Домашняя кухня, детские праздники, живая атмосфера." />
+  <meta property="og:type" content="restaurant" />
+  <meta property="og:image" content="https://loremflickr.com/1200/630/cafe,restaurant,cozy?lock=og1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+/* ═══════════════════════════════════════════════════════════
+   KUKU PARK CAFÉ — styles.css
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─── RESET & VARIABLES ──────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  --bg:        #FAF7F2;
+  --warm:      #F5EFE4;
+  --ink:       #2A2118;
+  --ink2:      #6B5B4E;
+  --ink3:      #9C8A7E;
+  --accent:    #C07A3A;
+  --accent2:   #E8A86C;
+  --green:     #5B7A4E;
+  --green-bg:  rgba(91, 122, 78, 0.10);
+  --white:     #FFFFFF;
+  --border:    rgba(42, 33, 24, 0.10);
+  --shadow-sm: 0 2px 12px rgba(42, 33, 24, 0.06);
+  --shadow-md: 0 6px 28px rgba(42, 33, 24, 0.10);
+  --shadow-lg: 0 16px 48px rgba(42, 33, 24, 0.13);
+  --serif:     'Cormorant Garamond', Georgia, serif;
+  --sans:      'Nunito', system-ui, sans-serif;
+  --r:         16px;
+  --r-sm:      10px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 400;
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+a  { color: inherit; }
+button { cursor: pointer; font-family: var(--sans); }
+
+/* ─── SCROLL PROGRESS ──────────────────────────────────── */
+#scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  z-index: 9999;
+  transition: width 0.08s linear;
+}
+
+/* ─── IMAGE SKELETON ───────────────────────────────────── */
+.img-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r);
+  background: var(--warm);
+}
+.img-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 20%, rgba(255,255,255,0.45) 50%, transparent 80%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+.img-wrap.loaded::after { display: none; }
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+.img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+/* ─── PLACEHOLDER ──────────────────────────────────────── */
+.ph {
+  background: rgba(192,122,58,0.09);
+  border: 1.5px dashed rgba(192,122,58,0.30);
+  border-radius: 6px;
+  padding: 0.12rem 0.5rem;
+  color: var(--accent);
+  font-style: normal;
+}
+
+/* ─── BUTTONS ──────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 50px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  transition: all 0.22s ease;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: #a56530;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(192,122,58,0.32);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--border);
+}
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--ink2);
+  border: 1.5px solid var(--border);
+}
+.btn-ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.btn-wa {
+  background: #25D366;
+  color: #fff;
+}
+.btn-wa:hover {
+  background: #1db954;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(37,211,102,0.32);
+}
+.btn-ig {
+  background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  color: #fff;
+}
+.btn-ig:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(220,39,67,0.28);
+}
+
+/* ─── SECTION HELPERS ──────────────────────────────────── */
+.section {
+  padding: 5rem 5vw;
+  scroll-margin-top: 72px;
+}
+.section-alt { background: var(--warm); }
+
+.section-tag {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+.section-tag.light { color: var(--accent2); }
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.section-sub {
+  color: var(--ink2);
+  font-size: 1rem;
+  line-height: 1.7;
+  max-width: 560px;
+  margin-top: 0.5rem;
+}
+
+.section-center {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 3rem;
+}
+.section-center .section-sub { margin: 0.5rem auto 0; }
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ─── REVEAL ANIMATION ─────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-d1 { transition-delay: 0.10s; }
+.reveal-d2 { transition-delay: 0.20s; }
+.reveal-d3 { transition-delay: 0.30s; }
+.reveal-d4 { transition-delay: 0.40s; }
+.reveal-d5 { transition-delay: 0.50s; }
+
+
+/* ═══════════════════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════════════════ */
+#navbar {
+  position: fixed;
+  top: 3px; left: 0; right: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 5vw;
+  background: rgba(250, 247, 242, 0.80);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border-bottom: 0.5px solid var(--border);
+  transition: box-shadow 0.3s;
+}
+#navbar.scrolled { box-shadow: 0 4px 28px rgba(42,33,24,0.08); }
+
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.nav-logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  gap: 1.75rem;
+  list-style: none;
+}
+.nav-links a {
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink2);
+  letter-spacing: 0.02em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--accent); }
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+  background: none;
+  border: none;
+}
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--ink);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* mobile nav dropdown */
+.nav-links.mobile-open {
+  display: flex !important;
+  flex-direction: column;
+  position: fixed;
+  top: 62px; left: 0; right: 0;
+  background: var(--bg);
+  padding: 1.5rem 5vw 2rem;
+  border-bottom: 0.5px solid var(--border);
+  gap: 1.25rem;
+  box-shadow: 0 8px 32px rgba(42,33,24,0.10);
+  z-index: 490;
+}
+.nav-links.mobile-open a {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+}
+
+/* ═══════════════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════════════ */
+#hero {
+  min-height: 100vh;
+  padding: 7rem 5vw 4rem;
+  position: relative;
+  overflow: hidden;
+  scroll-margin-top: 0;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 70% at 80% 50%, rgba(192,122,58,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 50% at 10% 80%, rgba(91,122,78,0.07) 0%, transparent 60%);
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--green-bg);
+  color: var(--green);
+  border-radius: 50px;
+  padding: 0.35rem 1rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+#hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.8rem, 5vw, 5.2rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  margin-bottom: 1.25rem;
+}
+#hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-sub {
+  font-size: 1.05rem;
+  color: var(--ink2);
+  max-width: 440px;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+.hero-btns .btn { padding: 0.85rem 1.6rem; }
+
+.hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-wrap: wrap;
+}
+.hstat { display: flex; flex-direction: column; padding: 0 1.25rem 0 0; }
+.hstat:first-child { padding-left: 0; }
+.hstat-num {
+  font-family: var(--serif);
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: var(--accent);
+  line-height: 1;
+}
+.hstat-lbl { font-size: 0.73rem; color: var(--ink2); margin-top: 0.15rem; }
+.hstat-divider {
+  width: 1px;
+  height: 36px;
+  background: var(--border);
+  margin: 0 1.25rem;
+}
+
+/* hero right */
+.hero-right { display: flex; flex-direction: column; gap: 1rem; }
+
+.hero-photo-wrap {
+  width: 100%;
+  height: 400px;
+}
+.hero-photo-wrap img { transition: transform 0.4s; }
+.hero-photo-wrap:hover img { transform: scale(1.02); }
+
+.hero-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.hcard {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.2s;
+}
+.hcard:hover { transform: translateY(-3px); }
+.hcard-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+.ic-amber { background: rgba(192,122,58,0.12); }
+.ic-green { background: rgba(91,122,78,0.12); }
+.hcard-title { font-weight: 600; font-size: 0.85rem; }
+.hcard-sub   { font-size: 0.74rem; color: var(--ink2); }
+
+/* ═══════════════════════════════════════════════════════
+   STATS BAR
+═══════════════════════════════════════════════════════ */
+.stats-bar {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  padding: 1.4rem 5vw;
+  background: var(--ink);
+  gap: 0.5rem;
+}
+.stats-bar-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(255,255,255,0.75);
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0.25rem 0.5rem;
+}
+.sb-icon { font-size: 1.1rem; }
+
+/* ═══════════════════════════════════════════════════════
+   ABOUT
+═══════════════════════════════════════════════════════ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.about-images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.ab-tall { grid-row: span 2; height: 400px; }
+.ab-col-right { display: flex; flex-direction: column; gap: 1rem; }
+.ab-short { height: 190px; }
+
+.about-text { display: flex; flex-direction: column; gap: 0; }
+.about-desc {
+  font-size: 0.97rem;
+  color: var(--ink2);
+  line-height: 1.7;
+  margin: 1rem 0 1.75rem;
+  max-width: 460px;
+}
+.about-feats { display: flex; flex-direction: column; gap: 1.25rem; }
+.about-feat { display: flex; align-items: flex-start; gap: 1rem; }
+.about-feat-icon {
+  width: 40px; height: 40px;
+  background: rgba(192,122,58,0.10);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.about-feat-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.2rem; }
+.about-feat-desc  { font-size: 0.83rem; color: var(--ink2); }
+
+/* ═══════════════════════════════════════════════════════
+   MENU
+═══════════════════════════════════════════════════════ */
+.menu-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--white);
+  border: 0.5px solid var(--border);
+  border-radius: 50px;
+  padding: 0.45rem 0.9rem 0.45rem 1rem;
+  min-width: 220px;
+  transition: border-color 0.2s;
+}
+.menu-search-wrap:focus-within { border-color: var(--accent); }
+.menu-search-wrap input {
+  border: none;
+  outline: none;
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  color: var(--ink);
+  background: transparent;
+  width: 100%;
+}
+.menu-search-wrap button {
+  background: none;
+  border: none;
+  font-size: 0.9rem;
+  color: var(--ink2);
+  transition: color 0.2s;
+  line-height: 1;
+  padding: 0;
+}
+.menu-search-wrap button:hover { color: var(--accent); }
+
+.menu-cats {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+.menu-cat {
+  padding: 0.4rem 1.1rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1.5px solid var(--border);
+  color: var(--ink2);
+  background: transparent;
+  transition: all 0.2s;
+}
+.menu-cat.active,
+.menu-cat:hover {
+  background: var(--accent);
+  color: var(--white);
+  border-color: var(--accent);
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1.25rem;
+  min-height: 200px;
+}
+.menu-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3rem;
+  color: var(--ink2);
+  font-size: 0.9rem;
+}
+
+/* menu card */
+.menu-card {
+  background: var(--white);
+  border-radius: var(--r);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s, box-shadow 0.25s;
+  cursor: pointer;
+  position: relative;
+}
+.menu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.menu-card-img-wrap {
+  position: relative;
+  height: 200px;
+}
+.menu-card-img-wrap .img-wrap { height: 100%; border-radius: 0; }
+
+.card-badge {
+  position: absolute;
+  top: 0.7rem; left: 0.7rem;
+  z-index: 2;
+  padding: 0.22rem 0.6rem;
+  border-radius: 50px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.badge-hit   { background: #FF6B35; color: #fff; }
+.badge-new   { background: #2E7D32; color: #fff; }
+.badge-kids  { background: #7B1FA2; color: #fff; }
+.badge-promo { background: #C62828; color: #fff; }
+
+.menu-card-body { padding: 1rem 1.25rem 1.25rem; }
+.menu-card-cat  {
+  font-size: 0.68rem;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+.menu-card-name {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+.menu-card-desc {
+  font-size: 0.8rem;
+  color: var(--ink2);
+  line-height: 1.5;
+  margin-bottom: 0.85rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.menu-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.menu-card-price {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.menu-card-btn {
+  background: var(--accent);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: var(--sans);
+  transition: background 0.2s;
+}
+.menu-card-btn:hover { background: #a56530; }
+
+/* ═══════════════════════════════════════════════════════
+   GALLERY
+═══════════════════════════════════════════════════════ */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 200px;
+  gap: 1rem;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.gallery-item { border-radius: var(--r); overflow: hidden; cursor: zoom-in; }
+.gallery-item .img-wrap { height: 100%; border-radius: 0; }
+.gallery-item .img-wrap img { transition: transform 0.4s; }
+.gallery-item:hover .img-wrap img { transform: scale(1.06); }
+
+.gi-tall { grid-row: span 2; }
+.gi-wide { grid-column: span 2; }
+
+.ig-cta {
+  text-align: center;
+  margin-top: 2rem;
+}
+.ig-cta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  color: var(--white);
+  padding: 0.85rem 2rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.ig-cta a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(220,39,67,0.28);
+}
+
+/* ═══════════════════════════════════════════════════════
+   EVENTS (ПРАЗДНИКИ)
+═══════════════════════════════════════════════════════ */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.event-card {
+  background: var(--white);
+  border-radius: var(--r);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.event-img { height: 200px; border-radius: 0; }
+
+.event-body { padding: 1.5rem; }
+.event-emoji { font-size: 2rem; margin-bottom: 0.75rem; }
+.event-title {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  line-height: 1.2;
+}
+.event-desc {
+  font-size: 0.87rem;
+  color: var(--ink2);
+  line-height: 1.65;
+  margin-bottom: 1.25rem;
+}
+.event-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+}
+.event-list li {
+  font-size: 0.83rem;
+  color: var(--ink2);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.event-btn { width: 100%; justify-content: center; }
+
+/* ═══════════════════════════════════════════════════════
+   BOOKING
+═══════════════════════════════════════════════════════ */
+#booking {
+  background: linear-gradient(135deg, #2A2118 0%, #3D2F22 100%);
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+  scroll-margin-top: 72px;
+}
+#booking::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: rgba(192,122,58,0.08);
+  top: -200px; right: -120px;
+  pointer-events: none;
+}
+
+.booking-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.booking-title {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 3vw, 2.8rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  margin: 0.75rem 0 1rem;
+}
+.booking-sub {
+  color: rgba(255,255,255,0.60);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+.booking-perks {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.booking-perk {
+  font-size: 0.875rem;
+  color: rgba(255,255,255,0.72);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* form */
+.booking-form {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.20);
+}
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-group label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink2);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 0.65rem 0.9rem;
+  border: 0.5px solid var(--border);
+  border-radius: var(--r-sm);
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  color: var(--ink);
+  background: var(--bg);
+  outline: none;
+  transition: border-color 0.2s;
+  resize: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(192,122,58,0.10);
+}
+
+.form-submit {
+  background: var(--accent);
+  color: var(--white);
+  border: none;
+  border-radius: 50px;
+  padding: 1rem;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.22s;
+}
+.form-submit:hover {
+  background: #a56530;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(192,122,58,0.35);
+}
+
+/* ═══════════════════════════════════════════════════════
+   REVIEWS
+═══════════════════════════════════════════════════════ */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.review-card {
+  background: var(--white);
+  border-radius: var(--r);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.22s;
+}
+.review-card:hover { transform: translateY(-3px); }
+.review-stars {
+  color: #F5A623;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+}
+.review-text {
+  font-size: 0.88rem;
+  color: var(--ink);
+  line-height: 1.65;
+  font-style: italic;
+  margin-bottom: 1.25rem;
+}
+.review-author { display: flex; align-items: center; gap: 0.75rem; }
+.review-avatar {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: rgba(192,122,58,0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.review-name   { font-weight: 600; font-size: 0.84rem; }
+.review-source { font-size: 0.73rem; color: var(--ink2); }
+
+/* ═══════════════════════════════════════════════════════
+   CONTACTS
+═══════════════════════════════════════════════════════ */
+.contacts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.contact-items { margin-top: 2rem; display: flex; flex-direction: column; gap: 1.5rem; }
+.contact-item  { display: flex; align-items: flex-start; gap: 1rem; }
+.contact-icon  {
+  width: 46px; height: 46px;
+  background: rgba(192,122,58,0.10);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+.contact-label {
+  font-size: 0.72rem;
+  color: var(--ink2);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+.contact-value {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.97rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+a.contact-value:hover { color: var(--accent); }
+
+.contact-btns {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.map-placeholder {
+  height: 340px;
+  background: var(--bg);
+  border: 1.5px dashed rgba(192,122,58,0.30);
+  border-radius: var(--r);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--ink2);
+}
+.map-icon  { font-size: 3rem; }
+.map-hint  { font-size: 0.82rem; max-width: 260px; color: var(--ink2); }
+.map-placeholder code {
+  font-size: 0.72rem;
+  color: var(--accent);
+  background: rgba(192,122,58,0.08);
+  padding: 0.3rem 0.75rem;
+  border-radius: 6px;
+  margin-top: 0.25rem;
+}
+
+/* ═══════════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════════ */
+#footer {
+  background: var(--ink);
+  color: var(--white);
+  padding: 3.5rem 5vw 0;
+}
+.footer-inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 0.5px solid rgba(255,255,255,0.10);
+}
+.footer-logo {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+.footer-logo span { color: var(--accent2); }
+.footer-desc {
+  font-size: 0.83rem;
+  color: rgba(255,255,255,0.50);
+  line-height: 1.65;
+  margin-bottom: 1rem;
+}
+.footer-ig {
+  font-size: 0.83rem;
+  color: var(--accent2);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-ig:hover { color: var(--white); }
+
+.footer-heading {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.38);
+  margin-bottom: 1rem;
+}
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.footer-links a {
+  font-size: 0.865rem;
+  color: rgba(255,255,255,0.60);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--accent2); }
+.footer-links .ph {
+  font-size: 0.865rem;
+  background: rgba(192,122,58,0.12);
+  border-color: rgba(192,122,58,0.20);
+}
+
+.footer-bottom {
+  padding: 1.5rem 0;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.30);
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ═══════════════════════════════════════════════════════
+   FLOATING WA BUTTON
+═══════════════════════════════════════════════════════ */
+#wa-float {
+  position: fixed;
+  bottom: 2rem; right: 2rem;
+  z-index: 700;
+  width: 56px; height: 56px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+#wa-float:hover { transform: scale(1.10); }
+#wa-float svg { width: 28px; height: 28px; fill: var(--white); }
+#wa-float::before {
+  content: '';
+  position: absolute;
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  background: #25D366;
+  z-index: -1;
+  animation: pulse-wa 2.5s infinite;
+}
+@keyframes pulse-wa {
+  0%   { transform: scale(1);    opacity: 0.7; }
+  70%  { transform: scale(1.55); opacity: 0;   }
+  100% { opacity: 0; }
+}
+
+/* ─── BACK TO TOP ─── */
+#back-top {
+  position: fixed;
+  bottom: 2rem; left: 2rem;
+  z-index: 700;
+  width: 44px; height: 44px;
+  background: var(--white);
+  border: 0.5px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  box-shadow: var(--shadow-md);
+  transition: all 0.25s;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}
+#back-top.visible { opacity: 1; transform: none; pointer-events: all; }
+#back-top:hover { background: var(--accent); color: var(--white); border-color: var(--accent); }
+
+/* ─── MOBILE BOTTOM BAR ─── */
+#mob-bar {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 600;
+  background: rgba(250,247,242,0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 0.5px solid var(--border);
+  padding: 0.5rem 1rem calc(0.5rem + env(safe-area-inset-bottom));
+  grid-template-columns: repeat(4, 1fr);
+}
+.mob-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  text-decoration: none;
+  color: var(--ink2);
+  font-size: 0.62rem;
+  font-weight: 600;
+  padding: 0.4rem 0.25rem;
+  border-radius: var(--r-sm);
+  border: none;
+  background: none;
+  transition: color 0.2s;
+  letter-spacing: 0.03em;
+}
+.mob-btn:hover { color: var(--accent); }
+.mob-btn span:first-child { font-size: 1.3rem; line-height: 1; }
+
+/* ─── TOAST ─── */
+#toast {
+  position: fixed;
+  bottom: 5rem; left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  background: var(--ink);
+  color: var(--white);
+  padding: 0.85rem 1.75rem;
+  border-radius: 50px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  z-index: 900;
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s;
+  pointer-events: none;
+  white-space: nowrap;
+  max-width: 90vw;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+#toast.toast-err { background: #c0392b; }
+
+/* ─── MODAL ─── */
+#modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(42,33,24,0.65);
+  z-index: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+#modal-overlay.open { opacity: 1; pointer-events: all; }
+
+#modal-box {
+  background: var(--white);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 520px;
+  overflow: hidden;
+  transform: translateY(30px) scale(0.97);
+  transition: transform 0.3s;
+  box-shadow: 0 32px 80px rgba(42,33,24,0.25);
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+#modal-overlay.open #modal-box { transform: none; }
+
+#modal-close {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  width: 36px; height: 36px;
+  background: var(--white);
+  border: none;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center; justify-content: center;
+  box-shadow: var(--shadow-md);
+  z-index: 1;
+  transition: background 0.2s;
+}
+#modal-close:hover { background: var(--warm); }
+
+.modal-img-wrap { height: 260px; }
+.modal-img-wrap .img-wrap { height: 100%; border-radius: 0; }
+
+.modal-body   { padding: 1.5rem; }
+.modal-cat    { font-size: 0.68rem; color: var(--accent); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.45rem; }
+.modal-name   { font-family: var(--serif); font-size: 1.8rem; font-weight: 600; margin-bottom: 0.75rem; line-height: 1.1; }
+.modal-desc   { font-size: 0.9rem; color: var(--ink2); line-height: 1.65; margin-bottom: 1.25rem; }
+.modal-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+.modal-price  { font-family: var(--serif); font-size: 2rem; font-weight: 600; color: var(--accent); }
+.modal-wa-btn { padding: 0.75rem 1.4rem; }
+
+
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .hero-content { grid-template-columns: 1fr; min-height: auto; }
+  .hero-right   { display: none; }
+  .about-grid   { grid-template-columns: 1fr; gap: 3rem; }
+  .about-images { display: none; }
+  .booking-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .contacts-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .footer-inner  { grid-template-columns: 1fr 1fr; }
+  .events-grid   { grid-template-columns: 1fr 1fr; }
+  .gallery-grid  { grid-template-columns: repeat(2, 1fr); }
+  .gi-wide       { grid-column: span 1; }
+}
+
+@media (max-width: 640px) {
+  /* navbar */
+  .nav-links:not(.mobile-open) { display: none; }
+  .hamburger  { display: flex; }
+  #navbar .btn-primary { display: none; }
+
+  /* mobile bottom bar */
+  #mob-bar { display: grid; }
+  body { padding-bottom: 68px; }
+
+  #wa-float, #back-top { bottom: 5rem; }
+  #wa-float { right: 1rem; width: 48px; height: 48px; }
+  #wa-float svg { width: 24px; height: 24px; }
+  #back-top { left: 1rem; width: 40px; height: 40px; }
+
+  /* sections */
+  .section { padding: 3.5rem 5vw; }
+
+  /* hero */
+  #hero { min-height: auto; padding-top: 5.5rem; }
+  #hero h1 { font-size: 2.6rem; }
+  .hero-btns { flex-direction: column; }
+  .hero-btns .btn { width: 100%; justify-content: center; }
+  .hero-stats { gap: 0.5rem; }
+
+  /* events */
+  .events-grid { grid-template-columns: 1fr; }
+
+  /* reviews */
+  .reviews-grid { grid-template-columns: 1fr; }
+
+  /* booking form */
+  .form-row { grid-template-columns: 1fr; }
+
+  /* footer */
+  .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+
+  /* gallery */
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 140px; }
+  .gi-tall { grid-row: span 1; }
+
+  /* stats-bar */
+  .stats-bar { gap: 0.75rem; justify-content: center; }
+
+  /* contact btns */
+  .contact-btns { flex-direction: column; }
+  .contact-btns .btn { width: 100%; justify-content: center; }
+
+  /* toast */
+  #toast {
+    bottom: 5.5rem;
+    font-size: 0.8rem;
+    white-space: normal;
+    text-align: center;
+    width: 90%;
+  }
+  #modal-box { max-height: 95vh; }
+}
+
+</style>
+</head>
+<body>
+
+  <!-- ══════════════════ NAVBAR ══════════════════ -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">KUKU <span>Park</span> Café</a>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about">О кафе</a></li>
+      <li><a href="#menu">Меню</a></li>
+      <li><a href="#gallery">Галерея</a></li>
+      <li><a href="#events">Праздники</a></li>
+      <li><a href="#reviews">Отзывы</a></li>
+      <li><a href="#contacts">Контакты</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <a href="#booking" class="btn btn-primary">Забронировать</a>
+      <button class="hamburger" id="hamburger" aria-label="Меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══════════════════ HERO ══════════════════ -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-left reveal">
+        <div class="hero-badge">🌿 Кафе в парке · Адыгейск</div>
+        <h1>Место, где<br><em>вкусно</em><br>и уютно</h1>
+        <p class="hero-sub">
+          KUKU — семейное кафе в сердце парка. Домашняя кухня,
+          живая атмосфера и маленькие радости каждый день.
+        </p>
+        <div class="hero-btns">
+          <a href="#menu" class="btn btn-primary">🍽 Посмотреть меню</a>
+          <a href="#booking" class="btn btn-outline">📅 Забронировать стол</a>
+          <a href="#contacts" class="btn btn-ghost">🗺 Как добраться</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat"><span class="hstat-num">4.9★</span><span class="hstat-lbl">Рейтинг</span></div>
+          <div class="hstat-divider"></div>
+          <div class="hstat"><span class="hstat-num">500+</span><span class="hstat-lbl">Гостей в месяц</span></div>
+          <div class="hstat-divider"></div>
+          <div class="hstat"><span class="hstat-num">3+</span><span class="hstat-lbl">Года в парке</span></div>
+        </div>
+      </div>
+      <div class="hero-right reveal reveal-d2">
+        <div class="hero-photo-wrap img-wrap">
+          <img
+            src="https://loremflickr.com/800/560/cafe,cozy,restaurant?lock=101"
+            alt="Атмосфера KUKU Park Café в парке"
+            loading="eager"
+            onload="this.closest('.img-wrap').classList.add('loaded')"
+            onerror="imgFallback(this,'Кафе')"
+          />
+        </div>
+        <div class="hero-cards">
+          <div class="hcard">
+            <div class="hcard-icon ic-amber">☕</div>
+            <div><div class="hcard-title">Свежий кофе</div><div class="hcard-sub">Каждое утро</div></div>
+          </div>
+          <div class="hcard">
+            <div class="hcard-icon ic-green">🌿</div>
+            <div><div class="hcard-title">В парке</div><div class="hcard-sub">Живая природа</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ STATS BAR ══════════════════ -->
+  <div class="stats-bar">
+    <div class="stats-bar-item reveal"><span class="sb-icon">🌳</span><span>Кафе в парке</span></div>
+    <div class="stats-bar-item reveal reveal-d1"><span class="sb-icon">👨‍👩‍👧</span><span>Семейный формат</span></div>
+    <div class="stats-bar-item reveal reveal-d2"><span class="sb-icon">🎂</span><span>Детские праздники</span></div>
+    <div class="stats-bar-item reveal reveal-d3"><span class="sb-icon">📸</span><span>Фото-зоны</span></div>
+    <div class="stats-bar-item reveal reveal-d4"><span class="sb-icon">📅</span><span>Бронирование онлайн</span></div>
+  </div>
+
+  <!-- ══════════════════ ABOUT ══════════════════ -->
+  <section id="about" class="section section-alt">
+    <div class="about-grid">
+      <div class="about-images reveal">
+        <div class="img-wrap ab-tall">
+          <img src="https://loremflickr.com/420/320/cafe,interior,cozy?lock=201" alt="Интерьер KUKU Park Café" loading="lazy" onload="this.closest('.img-wrap').classList.add('loaded')" onerror="imgFallback(this,'Интерьер')" />
+        </div>
+        <div class="ab-col-right">
+          <div class="img-wrap ab-short">
+            <img src="https://loremflickr.com/380/200/food,plate,delicious?lock=301" alt="Блюда KUKU Park Café" loading="lazy" onload="this.closest('.img-wrap').classList.add('loaded')" onerror="imgFallback(this,'Блюда')" />
+          </div>
+          <div class="img-wrap ab-short">
+            <img src="https://loremflickr.com/380/200/coffee,latte,cup?lock=302" alt="Кофе в KUKU Park Café" loading="lazy" onload="this.closest('.img-wrap').classList.add('loaded')" onerror="imgFallback(this,'Кофе')" />
+          </div>
+        </div>
+      </div>
+
+      <div class="about-text">
+        <div class="section-tag reveal">О кафе</div>
+        <h2 class="section-title reveal reveal-d1">KUKU Park —<br>место для своих</h2>
+        <p class="about-desc reveal reveal-d2">
+          Мы — уютное семейное кафе в самом сердце городского парка.
+          Здесь можно отдохнуть от суеты, пообедать всей семьёй, отметить
+          детский день рождения или просто выпить вкусный кофе под сенью деревьев.
+        </p>
+        <div class="about-feats">
+          <div class="about-feat reveal reveal-d2">
+            <div class="about-feat-icon">🍳</div>
+            <div>
+              <div class="about-feat-title">Домашняя кухня</div>
+              <div class="about-feat-desc">Блюда из свежих продуктов — как у мамы, только в парке</div>
+            </div>
+          </div>
+          <div class="about-feat reveal reveal-d3">
+            <div class="about-feat-icon">👨‍👩‍👧‍👦</div>
+            <div>
+              <div class="about-feat-title">Семейный формат</div>
+              <div class="about-feat-desc">Детское меню, стульчики, уголок для малышей</div>
+            </div>
+          </div>
+          <div class="about-feat reveal reveal-d4">
+            <div class="about-feat-icon">🌳</div>
+            <div>
+              <div class="about-feat-title">В сердце парка</div>
+              <div class="about-feat-desc">Летняя терраса с видом на аллею и живую природу</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ MENU ══════════════════ -->
+  <section id="menu" class="section">
+    <div class="section-header">
+      <div>
+        <div class="section-tag reveal">Меню</div>
+        <h2 class="section-title reveal reveal-d1">Что у нас вкусного</h2>
+      </div>
+      <div class="menu-search-wrap reveal reveal-d2">
+        <span>🔍</span>
+        <input type="text" id="msearch" placeholder="Поиск блюд..." oninput="searchMenu(this.value)" />
+        <button onclick="clearSearch()" aria-label="Очистить поиск">✕</button>
+      </div>
+    </div>
+
+    <div class="menu-cats reveal">
+      <button class="menu-cat active" data-cat="all">Все блюда</button>
+      <button class="menu-cat" data-cat="breakfast">☀️ Завтраки</button>
+      <button class="menu-cat" data-cat="main">🍽 Основные</button>
+      <button class="menu-cat" data-cat="dessert">🍰 Десерты</button>
+      <button class="menu-cat" data-cat="drinks">☕ Напитки</button>
+      <button class="menu-cat" data-cat="kids">🧸 Детское</button>
+    </div>
+
+    <div class="menu-grid" id="menu-grid"></div>
+  </section>
+
+  <!-- ══════════════════ GALLERY ══════════════════ -->
+  <section id="gallery" class="section section-alt">
+    <div class="section-center">
+      <div class="section-tag reveal">Галерея</div>
+      <h2 class="section-title reveal reveal-d1">Живая атмосфера KUKU</h2>
+      <p class="section-sub reveal reveal-d2">Фотографии еды, интерьера и уютных моментов</p>
+    </div>
+
+    <div class="gallery-grid reveal reveal-d2">
+      <div class="gallery-item gi-tall">
+        <div class="img-wrap"><img src="https://loremflickr.com/480/520/food,plate,beautiful?lock=401" alt="Еда в KUKU Park Café" loading="lazy" onload="this.closest('.img-wrap').classList.add('loaded')" onerror="imgFallback(this,'Еда')" /></div>
+      </div>
+      <div class="gallery-item">
+        <div class="img-wrap"><img src="https://loremflickr.com/480/240/coffee,latte,art?lock=402" alt="Кофе в KUKU Park Café" loading="lazy" onload="this.closest('.img-wrap').classList.add('loaded')" onerror="imgFallback(this,'Кофе')" /></div>
+      </div>
+      <div class="gallery-item">
+        <div class="img-wrap"><img src="https://loremflickr.com/480/240/cafe,interior,warm?lock=403" alt="Интерьер KUKU Park Café" loading="lazy" onload="this.closest('.img-wrap').classList.add('loaded')" onerror="imgFallback(this,'Интерьер')" /></div>
+      </div>
+      <div class="gallery-item gi-wide">
+        <div class="img-wrap"><img src="https://loremflickr.com/960/260/restaurant,dining,table?lock=404" alt="Зал KUKU Park Café" loading="lazy" onload="this.closest('.img-wrap').classList.add('loaded')" onerror="imgFallback(this,'Зал')" /></div>
+      </div>
+      <div class="gallery-item gi-tall">
+        <div class="img-wrap"><img src="https://loremflickr.com/480/520/dessert,cake,sweet?lock=405" alt="Десерты KUKU Park Café" loading="lazy" onload="this.closest('.img-wrap').classList.add('loaded')" onerror="imgFallback(this,'Десерт')" /></div>
+      </div>
+      <div class="gallery-item">
+        <div class="img-wrap"><img src="https://loremflickr.com/480/240/park,nature,green?lock=406" alt="Парк рядом с KUKU Café" loading="lazy" onload="this.closest('.img-wrap').classList.add('loaded')" onerror="imgFallback(this,'Парк')" /></div>
+      </div>
+      <div class="gallery-item">
+        <div class="img-wrap"><img src="https://loremflickr.com/480/240/breakfast,morning,food?lock=407" alt="Завтраки в KUKU Park Café" loading="lazy" onload="this.closest('.img-wrap').classList.add('loaded')" onerror="imgFallback(this,'Завтрак')" /></div>
+      </div>
+    </div>
+
+    <div class="ig-cta reveal reveal-d3">
+      <a href="https://www.instagram.com/kukuuparkakafee/" target="_blank" rel="noopener">
+        📷 Больше фото в Instagram @kukuuparkakafee
+      </a>
+    </div>
+  </section>
+
+  <!-- ══════════════════ EVENTS ══════════════════ -->
+  <section id="events" class="section">
+    <div class="section-center">
+      <div class="section-tag reveal">Праздники</div>
+      <h2 class="section-title reveal reveal-d1">Отмечайте с нами</h2>
+      <p class="section-sub reveal reveal-d2">Организуем незабываемый праздник для ваших близких</p>
+    </div>
+
+    <div class="events-grid">
+      <div class="event-card reveal reveal-d1">
+        <div class="event-icon-wrap">
+          <div class="img-wrap event-img">
+            <img src="https://loremflickr.com/600/340/birthday,cake,kids?lock=501" alt="Детский день рождения в KUKU Park Café" loading="lazy" onload="this.closest('.img-wrap').classList.add('loaded')" onerror="imgFallback(this,'День рождения')" />
+          </div>
+        </div>
+        <div class="event-body">
+          <div class="event-emoji">🎂</div>
+          <h3 class="event-title">Детский день рождения</h3>
+          <p class="event-desc">Организуем праздник для малышей: торт, украшения, аниматор, детское меню. Ваш ребёнок запомнит этот день навсегда.</p>
+          <ul class="event-list">
+            <li>✓ Торт на заказ</li>
+            <li>✓ Украшение зала</li>
+            <li>✓ Детское меню</li>
+            <li>✓ Аниматор по запросу</li>
+          </ul>
+          <a href="#booking" class="btn btn-primary event-btn">Обсудить праздник</a>
+        </div>
+      </div>
+
+      <div class="event-card reveal reveal-d2">
+        <div class="event-icon-wrap">
+          <div class="img-wrap event-img">
+            <img src="https://loremflickr.com/600/340/family,dinner,restaurant?lock=502" alt="Семейный обед в KUKU Park Café" loading="lazy" onload="this.closest('.img-wrap').classList.add('loaded')" onerror="imgFallback(this,'Семейный обед')" />
+          </div>
+        </div>
+        <div class="event-body">
+          <div class="event-emoji">👨‍👩‍👧‍👦</div>
+          <h3 class="event-title">Семейные встречи</h3>
+          <p class="event-desc">Уютная атмосфера парка идеально подходит для семейных обедов, встреч с родственниками и дружеских посиделок.</p>
+          <ul class="event-list">
+            <li>✓ Отдельный зал или терраса</li>
+            <li>✓ Специальное меню</li>
+            <li>✓ Фото-зоны</li>
+            <li>✓ До 20 гостей</li>
+          </ul>
+          <a href="#booking" class="btn btn-primary event-btn">Забронировать</a>
+        </div>
+      </div>
+
+      <div class="event-card reveal reveal-d3">
+        <div class="event-icon-wrap">
+          <div class="img-wrap event-img">
+            <img src="https://loremflickr.com/600/340/banquet,celebration,food?lock=503" alt="Мини-банкет в KUKU Park Café" loading="lazy" onload="this.closest('.img-wrap').classList.add('loaded')" onerror="imgFallback(this,'Банкет')" />
+          </div>
+        </div>
+        <div class="event-body">
+          <div class="event-emoji">🥂</div>
+          <h3 class="event-title">Мини-банкеты</h3>
+          <p class="event-desc">Юбилеи, выпускные, корпоративы — проведём мероприятие с индивидуальным меню и оформлением под ваши пожелания.</p>
+          <ul class="event-list">
+            <li>✓ Индивидуальное меню</li>
+            <li>✓ Оформление зала</li>
+            <li>✓ До 30 гостей</li>
+            <li>✓ Музыкальное сопровождение</li>
+          </ul>
+          <a href="#booking" class="btn btn-primary event-btn">Узнать цены</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ BOOKING ══════════════════ -->
+  <section id="booking" class="section section-booking">
+    <div class="booking-inner">
+      <div class="booking-left reveal">
+        <div class="section-tag light">Бронирование</div>
+        <h2 class="booking-title">Забронируйте<br>свой столик</h2>
+        <p class="booking-sub">Заполните форму — пришлём подтверждение в WhatsApp в течение часа.</p>
+        <div class="booking-perks">
+          <div class="booking-perk">✓ Подтверждение через WhatsApp</div>
+          <div class="booking-perk">✓ Отмена за 2 часа до визита</div>
+          <div class="booking-perk">✓ Специальные пожелания учтём</div>
+          <div class="booking-perk">✓ Детские стулья по запросу</div>
+        </div>
+      </div>
+
+      <form class="booking-form reveal reveal-d2" id="booking-form" onsubmit="submitBooking(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-name">Ваше имя</label>
+            <input type="text" id="f-name" placeholder="Иван Иванов" required />
+          </div>
+          <div class="form-group">
+            <label for="f-phone">Телефон</label>
+            <input type="tel" id="f-phone" placeholder="+7 (XXX) XXX-XX-XX" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-date">Дата</label>
+            <input type="date" id="f-date" required />
+          </div>
+          <div class="form-group">
+            <label for="f-time">Время</label>
+            <input type="time" id="f-time" min="09:00" max="21:00" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="f-guests">Количество гостей</label>
+          <select id="f-guests">
+            <option value="1">1 гость</option>
+            <option value="2" selected>2 гостя</option>
+            <option value="3">3 гостя</option>
+            <option value="4">4 гостя</option>
+            <option value="5">5 гостей</option>
+            <option value="6">6 гостей</option>
+            <option value="7+">7 и более</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="f-comment">Комментарий (необязательно)</label>
+          <textarea id="f-comment" rows="3" placeholder="Детский стул, высокий столик, аллергии, особые пожелания..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">
+          💬 Забронировать через WhatsApp
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ══════════════════ REVIEWS ══════════════════ -->
+  <section id="reviews" class="section">
+    <div class="section-center">
+      <div class="section-tag reveal">Отзывы</div>
+      <h2 class="section-title reveal reveal-d1">Говорят наши гости</h2>
+      <p class="section-sub reveal reveal-d2">Реальные впечатления тех, кто уже побывал в KUKU</p>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card reveal reveal-d1">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">«<span class="ph">Вставьте реальный отзыв из комментариев Instagram или Google Maps</span>»</p>
+        <div class="review-author">
+          <div class="review-avatar">А</div>
+          <div><div class="review-name"><span class="ph">Имя гостя</span></div><div class="review-source">Google Maps</div></div>
+        </div>
+      </div>
+      <div class="review-card reveal reveal-d2">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">«<span class="ph">Вставьте реальный отзыв из комментариев Instagram или Google Maps</span>»</p>
+        <div class="review-author">
+          <div class="review-avatar">М</div>
+          <div><div class="review-name"><span class="ph">Имя гостя</span></div><div class="review-source">Instagram</div></div>
+        </div>
+      </div>
+      <div class="review-card reveal reveal-d3">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">«<span class="ph">Вставьте реальный отзыв из комментариев Instagram или Google Maps</span>»</p>
+        <div class="review-author">
+          <div class="review-avatar">Е</div>
+          <div><div class="review-name"><span class="ph">Имя гостя</span></div><div class="review-source">2GIS</div></div>
+        </div>
+      </div>
+      <div class="review-card reveal reveal-d4">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">«<span class="ph">Вставьте реальный отзыв из комментариев Instagram или Google Maps</span>»</p>
+        <div class="review-author">
+          <div class="review-avatar">Н</div>
+          <div><div class="review-name"><span class="ph">Имя гостя</span></div><div class="review-source">Google Maps</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ CONTACTS ══════════════════ -->
+  <section id="contacts" class="section section-alt">
+    <div class="contacts-grid">
+      <div class="contacts-info">
+        <div class="section-tag reveal">Контакты</div>
+        <h2 class="section-title reveal reveal-d1">Как нас найти</h2>
+
+        <div class="contact-items">
+          <div class="contact-item reveal reveal-d1">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-label">Адрес</div>
+              <span class="contact-value ph">Добавьте адрес из Instagram-профиля</span>
+            </div>
+          </div>
+          <div class="contact-item reveal reveal-d2">
+            <div class="contact-icon">🕐</div>
+            <div>
+              <div class="contact-label">Время работы</div>
+              <span class="contact-value ph">Пн–Вс: 09:00 – 22:00</span>
+            </div>
+          </div>
+          <div class="contact-item reveal reveal-d3">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-label">Телефон</div>
+              <a href="tel:+7XXXXXXXXXX" class="contact-value ph">+7 XXX XXX-XX-XX</a>
+            </div>
+          </div>
+          <div class="contact-item reveal reveal-d4">
+            <div class="contact-icon">💬</div>
+            <div>
+              <div class="contact-label">WhatsApp</div>
+              <a href="https://wa.me/7XXXXXXXXXX" target="_blank" class="contact-value ph">+7 XXX XXX-XX-XX</a>
+            </div>
+          </div>
+          <div class="contact-item reveal reveal-d5">
+            <div class="contact-icon">📷</div>
+            <div>
+              <div class="contact-label">Instagram</div>
+              <a href="https://instagram.com/kukuuparkakafee" target="_blank" rel="noopener" class="contact-value">@kukuuparkakafee</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-btns reveal reveal-d5">
+          <a href="tel:+7XXXXXXXXXX" class="btn btn-primary">📞 Позвонить</a>
+          <a href="https://wa.me/7XXXXXXXXXX" target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp</a>
+          <a href="https://instagram.com/kukuuparkakafee" target="_blank" rel="noopener" class="btn btn-ig">📷 Instagram</a>
+        </div>
+      </div>
+
+      <div class="contacts-map reveal reveal-d2">
+        <!-- Замените содержимое на iframe Яндекс/Google Maps -->
+        <div class="map-placeholder">
+          <span class="map-icon">🗺</span>
+          <strong>Карта кафе</strong>
+          <span class="map-hint">Замените этот блок на iframe Яндекс или Google Карт</span>
+          <code>&lt;iframe src="https://yandex.ru/map-widget/..." /&gt;</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ FOOTER ══════════════════ -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">KUKU <span>Park</span> Café</div>
+        <p class="footer-desc">Уютное кафе в парке. Домашняя кухня, тёплая атмосфера и место, куда хочется возвращаться.</p>
+        <a href="https://instagram.com/kukuuparkakafee" target="_blank" rel="noopener" class="footer-ig">
+          📷 @kukuuparkakafee
+        </a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-heading">Навигация</div>
+        <ul class="footer-links">
+          <li><a href="#about">О кафе</a></li>
+          <li><a href="#menu">Меню</a></li>
+          <li><a href="#gallery">Галерея</a></li>
+          <li><a href="#events">Праздники</a></li>
+          <li><a href="#reviews">Отзывы</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-heading">Контакты</div>
+        <ul class="footer-links">
+          <li><a href="tel:+7XXXXXXXXXX" class="ph">+7 XXX XXX-XX-XX</a></li>
+          <li><a href="https://wa.me/7XXXXXXXXXX" target="_blank">WhatsApp</a></li>
+          <li><span class="ph">Адрес кафе</span></li>
+          <li><span class="ph">09:00 – 22:00</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 KUKU Park Café. Все права защищены.</span>
+      <span>MVP-демо сайт</span>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <a id="wa-float" href="https://wa.me/7XXXXXXXXXX" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <!-- BACK TO TOP -->
+  <button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Наверх">↑</button>
+
+  <!-- MOBILE BOTTOM BAR -->
+  <div id="mob-bar">
+    <a href="tel:+7XXXXXXXXXX" class="mob-btn"><span>📞</span><span>Звонок</span></a>
+    <a href="https://wa.me/7XXXXXXXXXX" target="_blank" class="mob-btn"><span>💬</span><span>WhatsApp</span></a>
+    <a href="#menu" class="mob-btn"><span>🍽</span><span>Меню</span></a>
+    <a href="#contacts" class="mob-btn"><span>🗺</span><span>Карта</span></a>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" role="alert" aria-live="polite"></div>
+
+  <!-- MODAL -->
+  <div id="modal-overlay" role="dialog" aria-modal="true" aria-label="Информация о блюде">
+    <div id="modal-box">
+      <button id="modal-close" aria-label="Закрыть">✕</button>
+      <div class="modal-img-wrap">
+        <div class="img-wrap" id="m-img-wrap">
+          <img id="m-img" src="" alt="" onload="this.closest('.img-wrap').classList.add('loaded')" onerror="imgFallback(this,'Блюдо')" />
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-cat" id="m-cat"></div>
+        <div class="modal-name" id="m-name"></div>
+        <div class="modal-desc" id="m-desc"></div>
+        <div class="modal-footer">
+          <div class="modal-price" id="m-price"></div>
+          <a id="m-wa" href="#" target="_blank" rel="noopener" class="btn btn-wa modal-wa-btn">💬 Заказать в WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCROLL PROGRESS -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <script>
+/* ═══════════════════════════════════════════════════════════
+   KUKU PARK CAFÉ — script.js
+   ═══════════════════════════════════════════════════════════ */
+
+/* ──────────────────────────────────────────────────────────
+   CONSTANTS
+─────────────────────────────────────────────────────────── */
+const WA_NUMBER = '7XXXXXXXXXX'; // ← Замените на реальный номер WhatsApp
+
+/* ──────────────────────────────────────────────────────────
+   MENU DATA
+   Замените названия, описания и цены на реальные из Instagram
+─────────────────────────────────────────────────────────── */
+const MENU_ITEMS = [
+  {
+    id: 1,
+    cat: 'breakfast',
+    name: 'Завтрак «Доброе утро»',
+    desc: 'Яичница с беконом, тост, свежие овощи и стакан апельсинового сока. Добавьте описание из Instagram.',
+    price: '—',
+    badge: 'hit',
+    img: 'https://loremflickr.com/400/280/breakfast,eggs,morning?lock=501'
+  },
+  {
+    id: 2,
+    cat: 'breakfast',
+    name: 'Блинчики с мёдом',
+    desc: 'Тонкие блинчики с натуральным мёдом, сметаной и свежими ягодами. Добавьте описание из Instagram.',
+    price: '—',
+    badge: null,
+    img: 'https://loremflickr.com/400/280/pancakes,honey,breakfast?lock=502'
+  },
+  {
+    id: 3,
+    cat: 'main',
+    name: 'Фирменное блюдо KUKU',
+    desc: 'Добавьте название и описание фирменного блюда из Instagram или меню кафе.',
+    price: '—',
+    badge: 'hit',
+    img: 'https://loremflickr.com/400/280/food,main,dinner?lock=503'
+  },
+  {
+    id: 4,
+    cat: 'main',
+    name: 'Домашняя паста',
+    desc: 'Паста из домашнего теста с фирменным соусом. Добавьте описание из Instagram.',
+    price: '—',
+    badge: 'new',
+    img: 'https://loremflickr.com/400/280/pasta,food,italian?lock=504'
+  },
+  {
+    id: 5,
+    cat: 'main',
+    name: 'Основное блюдо',
+    desc: 'Добавьте название и описание из Instagram или меню кафе.',
+    price: '—',
+    badge: null,
+    img: 'https://loremflickr.com/400/280/food,meal,plate?lock=505'
+  },
+  {
+    id: 6,
+    cat: 'dessert',
+    name: 'Торт «Домашний»',
+    desc: 'Многослойный торт по семейному рецепту. Добавьте описание из Instagram или меню.',
+    price: '—',
+    badge: 'hit',
+    img: 'https://loremflickr.com/400/280/cake,homemade,dessert?lock=506'
+  },
+  {
+    id: 7,
+    cat: 'dessert',
+    name: 'Десерт дня',
+    desc: 'Добавьте название и описание десерта из Instagram или меню кафе.',
+    price: '—',
+    badge: 'new',
+    img: 'https://loremflickr.com/400/280/dessert,sweet,chocolate?lock=507'
+  },
+  {
+    id: 8,
+    cat: 'drinks',
+    name: 'Кофе фирменный',
+    desc: 'Фирменный купаж. Добавьте описание из Instagram или меню кафе.',
+    price: '—',
+    badge: 'hit',
+    img: 'https://loremflickr.com/400/280/coffee,latte,espresso?lock=508'
+  },
+  {
+    id: 9,
+    cat: 'drinks',
+    name: 'Свежевыжатый сок',
+    desc: 'Апельсиновый, яблочный или морковный. Добавьте описание из Instagram.',
+    price: '—',
+    badge: null,
+    img: 'https://loremflickr.com/400/280/juice,fresh,drink?lock=509'
+  },
+  {
+    id: 10,
+    cat: 'kids',
+    name: 'Детское блюдо',
+    desc: 'Вкусные и полезные блюда для малышей. Добавьте описание из Instagram или меню кафе.',
+    price: '—',
+    badge: 'kids',
+    img: 'https://loremflickr.com/400/280/kids,food,colorful?lock=510'
+  },
+  {
+    id: 11,
+    cat: 'kids',
+    name: 'Детский завтрак',
+    desc: 'Каша на молоке, омлет, тост с маслом и мёдом. Добавьте описание из Instagram.',
+    price: '—',
+    badge: 'kids',
+    img: 'https://loremflickr.com/400/280/breakfast,kids,healthy?lock=511'
+  },
+];
+
+/* ──────────────────────────────────────────────────────────
+   STATE
+─────────────────────────────────────────────────────────── */
+let currentCat  = 'all';
+let searchQuery = '';
+let searchTimer = null;
+
+/* ──────────────────────────────────────────────────────────
+   CATEGORY LABELS
+─────────────────────────────────────────────────────────── */
+const CAT_LABELS = {
+  breakfast: 'Завтрак',
+  main:      'Основное',
+  dessert:   'Десерт',
+  drinks:    'Напитки',
+  kids:      'Детское',
+};
+
+/* ──────────────────────────────────────────────────────────
+   BADGE HTML
+─────────────────────────────────────────────────────────── */
+function badgeHtml(badge) {
+  if (!badge) return '';
+  const map = { hit: ['badge-hit','Хит'], new: ['badge-new','Новинка'], kids: ['badge-kids','Детям'], promo: ['badge-promo','Акция'] };
+  const [cls, label] = map[badge] || ['', badge];
+  return `<span class="card-badge ${cls}">${label}</span>`;
+}
+
+/* ──────────────────────────────────────────────────────────
+   RENDER MENU
+─────────────────────────────────────────────────────────── */
+function renderMenu(cat, query) {
+  const grid = document.getElementById('menu-grid');
+  if (!grid) return;
+
+  const items = MENU_ITEMS.filter(item => {
+    const catOk = cat === 'all' || item.cat === cat;
+    const q     = query.trim().toLowerCase();
+    const qOk   = !q
+      || item.name.toLowerCase().includes(q)
+      || item.desc.toLowerCase().includes(q);
+    return catOk && qOk;
+  });
+
+  if (items.length === 0) {
+    grid.innerHTML = '<div class="menu-empty">🍽 Ничего не найдено. Попробуйте другой запрос.</div>';
+    return;
+  }
+
+  grid.innerHTML = items.map(item => {
+    const price = item.price !== '—'
+      ? item.price + ' ₽'
+      : '<span class="ph">цена</span>';
+
+    return `
+      <div class="menu-card" onclick="openModal(${item.id})" role="button" tabindex="0"
+           onkeydown="if(event.key==='Enter')openModal(${item.id})">
+        <div class="menu-card-img-wrap">
+          <div class="img-wrap">
+            ${badgeHtml(item.badge)}
+            <img
+              src="${item.img}"
+              alt="${item.name} — KUKU Park Café"
+              loading="lazy"
+              onload="this.closest('.img-wrap').classList.add('loaded')"
+              onerror="imgFallback(this,'${item.name}')"
+            />
+          </div>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-cat">${CAT_LABELS[item.cat] || item.cat}</div>
+          <div class="menu-card-name">${item.name}</div>
+          <div class="menu-card-desc">${item.desc}</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">${price}</span>
+            <button class="menu-card-btn">Подробнее</button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+/* ──────────────────────────────────────────────────────────
+   FILTER MENU (category buttons)
+─────────────────────────────────────────────────────────── */
+function filterMenu(cat) {
+  currentCat = cat;
+  document.querySelectorAll('.menu-cat').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.cat === cat);
+  });
+  renderMenu(currentCat, searchQuery);
+}
+
+/* ──────────────────────────────────────────────────────────
+   SEARCH
+─────────────────────────────────────────────────────────── */
+function searchMenu(val) {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    searchQuery = val;
+    renderMenu(currentCat, searchQuery);
+  }, 280);
+}
+
+function clearSearch() {
+  const input = document.getElementById('msearch');
+  if (input) input.value = '';
+  searchQuery = '';
+  renderMenu(currentCat, '');
+}
+
+/* ──────────────────────────────────────────────────────────
+   MODAL
+─────────────────────────────────────────────────────────── */
+function openModal(id) {
+  const item = MENU_ITEMS.find(i => i.id === id);
+  if (!item) return;
+
+  const overlay = document.getElementById('modal-overlay');
+  const img     = document.getElementById('m-img');
+  const imgWrap = document.getElementById('m-img-wrap');
+
+  // reset skeleton
+  imgWrap.classList.remove('loaded');
+
+  img.src = item.img;
+  img.alt = item.name + ' — KUKU Park Café';
+  document.getElementById('m-cat').textContent   = CAT_LABELS[item.cat] || item.cat;
+  document.getElementById('m-name').textContent  = item.name;
+  document.getElementById('m-desc').textContent  = item.desc;
+  document.getElementById('m-price').textContent = item.price !== '—' ? item.price + ' ₽' : 'Цена по запросу';
+
+  const waText = encodeURIComponent(`Хочу заказать: ${item.name}`);
+  document.getElementById('m-wa').href = `https://wa.me/${WA_NUMBER}?text=${waText}`;
+
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ──────────────────────────────────────────────────────────
+   BOOKING FORM → WhatsApp
+─────────────────────────────────────────────────────────── */
+function submitBooking(e) {
+  e.preventDefault();
+
+  const name    = document.getElementById('f-name').value.trim();
+  const phone   = document.getElementById('f-phone').value.trim();
+  const date    = document.getElementById('f-date').value;
+  const time    = document.getElementById('f-time').value;
+  const guests  = document.getElementById('f-guests').value;
+  const comment = document.getElementById('f-comment').value.trim();
+
+  if (!name || !phone) {
+    showToast('⚠️ Пожалуйста, заполните имя и телефон', true);
+    return;
+  }
+
+  const msg = [
+    '🍽 Бронирование — KUKU Park Café',
+    '',
+    `👤 Имя: ${name}`,
+    `📞 Телефон: ${phone}`,
+    `📅 Дата: ${date    || 'не указана'}`,
+    `⏰ Время: ${time    || 'не указано'}`,
+    `👥 Гостей: ${guests}`,
+    `💬 Комментарий: ${comment || 'нет'}`,
+  ].join('\n');
+
+  showToast('✅ Открываем WhatsApp с данными брони!');
+
+  setTimeout(() => {
+    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+  }, 500);
+}
+
+/* ──────────────────────────────────────────────────────────
+   TOAST
+─────────────────────────────────────────────────────────── */
+let toastTimer = null;
+
+function showToast(msg, isError) {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+
+  clearTimeout(toastTimer);
+  toast.textContent = msg;
+  toast.className   = 'show' + (isError ? ' toast-err' : '');
+
+  toastTimer = setTimeout(() => {
+    toast.className = '';
+  }, 3500);
+}
+
+/* ──────────────────────────────────────────────────────────
+   IMAGE FALLBACK  (loremflickr → picsum → CSS placeholder)
+─────────────────────────────────────────────────────────── */
+const _imgAttempts = new WeakMap();
+
+function imgFallback(img, label) {
+  const n = (_imgAttempts.get(img) || 0) + 1;
+  _imgAttempts.set(img, n);
+
+  if (n === 1) {
+    // second attempt — picsum with a deterministic seed
+    img.src = `https://picsum.photos/seed/${encodeURIComponent(label)}/400/280`;
+    return;
+  }
+
+  // final fallback — CSS gradient tile
+  img.onerror = null;
+  img.style.display = 'none';
+
+  const tile = document.createElement('div');
+  tile.style.cssText = [
+    'width:100%',
+    'height:100%',
+    'min-height:180px',
+    'display:flex',
+    'flex-direction:column',
+    'align-items:center',
+    'justify-content:center',
+    'gap:8px',
+    'background:linear-gradient(135deg,#f5efe4,#e8d5b7)',
+    'color:#8a6a48',
+    'font-family:Nunito,sans-serif',
+  ].join(';');
+  tile.innerHTML = `
+    <span style="font-size:2.2rem">🍽</span>
+    <span style="font-size:.76rem;font-weight:600;letter-spacing:.05em;opacity:.75">Фото скоро будет</span>
+  `;
+
+  img.parentNode.insertBefore(tile, img);
+}
+
+/* ──────────────────────────────────────────────────────────
+   NAVBAR — hamburger
+─────────────────────────────────────────────────────────── */
+function initHamburger() {
+  const btn   = document.getElementById('hamburger');
+  const links = document.getElementById('nav-links');
+  if (!btn || !links) return;
+
+  btn.addEventListener('click', () => {
+    const open = links.classList.toggle('mobile-open');
+    btn.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+  });
+
+  // close when a link is clicked
+  links.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      links.classList.remove('mobile-open');
+      btn.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
+
+/* ──────────────────────────────────────────────────────────
+   SCROLL EFFECTS
+─────────────────────────────────────────────────────────── */
+function initScroll() {
+  const progress = document.getElementById('scroll-progress');
+  const navbar   = document.getElementById('navbar');
+  const backTop  = document.getElementById('back-top');
+
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const total    = document.body.scrollHeight - window.innerHeight;
+
+    // progress bar
+    if (progress) progress.style.width = (scrolled / total * 100) + '%';
+
+    // navbar shadow
+    if (navbar) navbar.classList.toggle('scrolled', scrolled > 30);
+
+    // back-to-top
+    if (backTop) backTop.classList.toggle('visible', scrolled > 400);
+  }, { passive: true });
+}
+
+/* ──────────────────────────────────────────────────────────
+   REVEAL ON SCROLL (IntersectionObserver)
+─────────────────────────────────────────────────────────── */
+function initReveal() {
+  const els = document.querySelectorAll('.reveal');
+  if (!els.length) return;
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        obs.unobserve(entry.target); // fire once
+      }
+    });
+  }, { threshold: 0.10 });
+
+  els.forEach(el => obs.observe(el));
+}
+
+/* ──────────────────────────────────────────────────────────
+   MODAL — event listeners
+─────────────────────────────────────────────────────────── */
+function initModal() {
+  const overlay = document.getElementById('modal-overlay');
+  const closeBtn = document.getElementById('modal-close');
+
+  if (overlay) {
+    overlay.addEventListener('click', e => {
+      if (e.target === overlay) closeModal();
+    });
+  }
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closeModal);
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
+  });
+}
+
+/* ──────────────────────────────────────────────────────────
+   MENU — category buttons
+─────────────────────────────────────────────────────────── */
+function initMenuCats() {
+  document.querySelectorAll('.menu-cat').forEach(btn => {
+    btn.addEventListener('click', () => filterMenu(btn.dataset.cat));
+  });
+}
+
+/* ──────────────────────────────────────────────────────────
+   BOOKING — set today as minimum date
+─────────────────────────────────────────────────────────── */
+function initBookingDate() {
+  const input = document.getElementById('f-date');
+  if (!input) return;
+  const today = new Date().toISOString().split('T')[0];
+  input.min   = today;
+  input.value = today;
+}
+
+/* ──────────────────────────────────────────────────────────
+   SKELETON — mark loaded images that are already cached
+─────────────────────────────────────────────────────────── */
+function initSkeletons() {
+  document.querySelectorAll('.img-wrap img').forEach(img => {
+    if (img.complete && img.naturalWidth > 0) {
+      img.closest('.img-wrap')?.classList.add('loaded');
+    }
+  });
+}
+
+/* ──────────────────────────────────────────────────────────
+   SMOOTH ANCHOR SCROLL (extra guard for old browsers)
+─────────────────────────────────────────────────────────── */
+function initSmoothAnchors() {
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href').slice(1);
+      const target = document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+}
+
+/* ──────────────────────────────────────────────────────────
+   INIT — run everything when DOM is ready
+─────────────────────────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+  renderMenu('all', '');
+  initMenuCats();
+  initHamburger();
+  initScroll();
+  initReveal();
+  initModal();
+  initBookingDate();
+  initSkeletons();
+  initSmoothAnchors();
+});
+
+</script>
+</body>
+</html>
